@@ -1,0 +1,85 @@
+/* Global app styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border-radius: 8px;
+}
+
+/* Upload section */
+.upload-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.upload-container input[type="file"] {
+  padding: 5px;
+}
+
+/* Buttons */
+button {
+  padding: 8px 12px;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* Document viewer */
+.viewer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.document-text {
+  white-space: pre-wrap;
+  border: 1px solid #ccc;
+  padding: 10px;
+  max-height: 400px;
+  overflow-y: auto;
+  cursor: text;
+  background-color: #fefefe;
+  border-radius: 4px;
+}
+
+/* Annotation panel */
+.annotation-panel {
+  margin-top: 20px;
+  padding: 10px;
+  border-top: 1px solid #ccc;
+}
+
+.annotation-panel h3 {
+  margin-top: 0;
+}
+
+.annotation-panel ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.annotation-panel li {
+  background-color: #f1f1f1;
+  margin-bottom: 6px;
+  padding: 6px;
+  border-radius: 4px;
+  word-break: break-word;
+}

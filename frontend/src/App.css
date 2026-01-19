@@ -1,0 +1,93 @@
+.app {
+  text-align: center;
+  background: #f9fafb;
+  min-height: 100vh;
+  padding: 2rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #111827;
+}
+
+.layout {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Card styling */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* Upload card */
+.upload-card h2 {
+  color: #2563eb;
+  margin-bottom: 1rem;
+}
+
+/* Viewer card */
+.viewer-card h2 {
+  color: #16a34a;
+  margin-bottom: 1rem;
+}
+
+/* Annotation card */
+.annotation-card h3 {
+  color: #9333ea;
+  margin-bottom: 1rem;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: scale(1.05);
+}
+
+/* Annotation list */
+.annotation-item {
+  background: #f3f4f6;
+  padding: 0.8rem;
+  margin-bottom: 0.6rem;
+  border-radius: 8px;
+  border-left: 4px solid #9333ea;
+}
+
+.annotation-item strong {
+  color: #111827;
+}
+
+.selected-text {
+  font-style: italic;
+  color: #2563eb;
+  margin: 0.3rem 0;
+}
+
+/* Muted text */
+.muted {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
