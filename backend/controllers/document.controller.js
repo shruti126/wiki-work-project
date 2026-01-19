@@ -1,28 +1,41 @@
 import multer from "multer";
+import pdfParse from "pdf-parse";
 import Document from "../models/Document.model.js";
 
 // Multer middleware for handling file uploads
 const upload = multer();
 export const uploadMiddleware = upload.single("file");
 
-// Upload a new document (only .txt files allowed)
+// Upload a new document (supports .txt and .pdf files)
 export const uploadDocument = async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ message: "No file uploaded" });
     }
 
-    // Only allow TXT files
-    if (req.file.mimetype !== "text/plain") {
+    const { mimetype, originalname, buffer } = req.file;
+
+    let content = "";
+
+    // Handle TXT files
+    if (mimetype === "text/plain") {
+      content = buffer.toString("utf-8");
+    }
+    // Handle PDF files
+    else if (mimetype === "application/pdf") {
+      const pdfData = await pdfParse(buffer);
+      content = pdfData.text;
+    }
+    // Unsupported file type
+    else {
       return res.status(400).json({
-        message: "Only .txt files are supported",
+        message: "Only .txt and .pdf files are supported",
       });
     }
 
-    const content = req.file.buffer.toString("utf-8");
-
+    // Save document to MongoDB
     const doc = await Document.create({
-      title: req.file.originalname,
+      title: originalname,
       content,
     });
 

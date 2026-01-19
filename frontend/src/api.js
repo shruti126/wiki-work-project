@@ -1,6 +1,6 @@
 const API_URL = process.env.REACT_APP_API_URL; // Reads from .env
 
-// Upload a document
+// Upload a document (TXT or PDF)
 export const uploadDocument = async (file) => {
   const formData = new FormData();
   formData.append("file", file);
@@ -12,7 +12,8 @@ export const uploadDocument = async (file) => {
     });
 
     if (!res.ok) {
-      throw new Error("Failed to upload document");
+      const errorData = await res.json().catch(() => null);
+      throw new Error(errorData?.message || "Failed to upload document");
     }
 
     return await res.json();
@@ -22,19 +23,7 @@ export const uploadDocument = async (file) => {
   }
 };
 
-// Fetch a document by ID
-export const getDocument = async (id) => {
-  try {
-    const res = await fetch(`${API_URL}/documents/${id}`);
-    if (!res.ok) throw new Error("Failed to fetch document");
-    return await res.json();
-  } catch (err) {
-    console.error("Get document error:", err);
-    throw err;
-  }
-};
-
-// Fetch all documents (for document list)
+// Fetch all documents
 export const getAllDocuments = async () => {
   try {
     const res = await fetch(`${API_URL}/documents`);
@@ -42,6 +31,18 @@ export const getAllDocuments = async () => {
     return await res.json();
   } catch (err) {
     console.error("Get all documents error:", err);
+    throw err;
+  }
+};
+
+// Fetch a single document by ID
+export const getDocument = async (id) => {
+  try {
+    const res = await fetch(`${API_URL}/documents/${id}`);
+    if (!res.ok) throw new Error("Failed to fetch document");
+    return await res.json();
+  } catch (err) {
+    console.error("Get document error:", err);
     throw err;
   }
 };
@@ -58,7 +59,7 @@ export const getAnnotations = async (documentId) => {
   }
 };
 
-// Add annotation
+// Add a new annotation
 export const addAnnotation = async (annotation) => {
   try {
     const res = await fetch(`${API_URL}/annotations`, {
